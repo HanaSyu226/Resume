@@ -251,8 +251,8 @@
     'ach.pressTitle': { en:'Sarawak Tribune — full spread', ms:'Sarawak Tribune — Liputan Penuh' },
     'ach.pressSub': { en:'The complete Lifestyle feature behind "International Day of Women and Girls in Science: Pioneering the future of tech."',
       ms:'Liputan Lifestyle lengkap di sebalik "International Day of Women and Girls in Science: Pioneering the future of tech."' },
-    'ach.pressNote': { en:'Read the full feature on the <a href="index.html#press" target="_self">front page</a>, or directly at the <a href="https://www.sarawaktribune.com/international-day-of-women-and-girls-in-science-pioneering-the-future-of-tech/" target="_blank" rel="noopener">Sarawak Tribune</a>.',
-      ms:'Baca liputan penuh di <a href="index.html#press" target="_self">halaman utama</a>, atau terus di <a href="https://www.sarawaktribune.com/international-day-of-women-and-girls-in-science-pioneering-the-future-of-tech/" target="_blank" rel="noopener">Sarawak Tribune</a>.' },
+    'ach.pressNote': { en:'Read the full feature on the <a href="index.html#recognition" target="_self">front page</a>, or directly at the <a href="https://www.sarawaktribune.com/international-day-of-women-and-girls-in-science-pioneering-the-future-of-tech/" target="_blank" rel="noopener">Sarawak Tribune</a>.',
+      ms:'Baca liputan penuh di <a href="index.html#recognition" target="_self">halaman utama</a>, atau terus di <a href="https://www.sarawaktribune.com/international-day-of-women-and-girls-in-science-pioneering-the-future-of-tech/" target="_blank" rel="noopener">Sarawak Tribune</a>.' },
 
     'ach.designsTag': { en:'Design Work', ms:'Hasil Reka Bentuk' },
     'ach.designsTitle': { en:'Posters, UI concepts &amp; graphics', ms:'Poster, Konsep UI &amp; Grafik' },
