@@ -74,7 +74,8 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
 .copy{grid-area:copy;position:relative;perspective:1200px;container-type:size}
 .card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:16px clamp(20px,3vw,52px) 16px max(5vw,20px);
   opacity:var(--o,0);pointer-events:var(--v,none);transform:translateY(calc(var(--p,0)*70px)) rotateX(calc(var(--p,0)*-22deg));transform-origin:0 50%}
-.card>*{transform:translateY(calc(var(--p,0)*var(--d,0px)))}
+.card>*{transform:translateY(calc(max(var(--p,0),0)*var(--d,0px)))}
+.jump .card{transition:opacity .5s .15s,transform .7s .1s}
 .card>:nth-child(2){--d:30px}.card>:nth-child(3){--d:60px}.card>:nth-child(n+4){--d:90px}
 .card h1{font-size:clamp(32px,min(12.4cqw,11cqh),64px)}
 .card h2{font-size:clamp(28px,min(11cqw,10cqh),54px);margin-bottom:14px}
@@ -141,7 +142,17 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
 .card .meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:4px}
 .foot{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:22px;background:#101114;color:#bdb2a6;font-size:15px;position:relative}
 
-@media(max-width:1080px){.top nav{display:none}}
+.burger{display:none;width:44px;height:44px;place-items:center;margin-right:-8px}
+.burger i,.burger i::before,.burger i::after{display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .25s}
+.burger i{position:relative}.burger i::before,.burger i::after{content:"";position:absolute;top:-7px}.burger i::after{top:7px}
+.burger[aria-expanded=true] i{background:none}
+.burger[aria-expanded=true] i::before{transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] i::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1080px){
+  .burger{display:grid}
+  .top nav{display:none;position:absolute;top:100%;right:max(5vw,20px);flex-direction:column;gap:0;min-width:210px;padding:8px;background:var(--ground);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .top nav.open{display:flex}
+  .top nav a{padding:12px 14px;font-weight:700;border-radius:10px}
+}
 /* narrow or tall windows: room on top, text underneath */
 @media(max-width:860px) and (max-aspect-ratio:5/4),(max-aspect-ratio:1/1){
   .stage{grid-template:"head" 64px "view" minmax(150px,1fr) "copy" minmax(0,var(--copy,340px)) "dash" auto / minmax(0,1fr)}
@@ -166,7 +177,16 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
 }
 @media(max-height:700px) and (max-aspect-ratio:1/1){
   .card{font-size:15px;line-height:1.4;padding-top:10px}.role{font-size:15.5px;margin-top:6px}.say{margin-top:4px}.go{margin-top:8px}
-  .card dl:not(.kit) dd{display:none}.no3d .card dl dd{display:block}.card dl div{padding-top:4px}.more{padding:4px 0}
+  .card:not([data-for=teaching]) dl:not(.kit) dd{display:none}.no3d .card dl dd{display:block}.card dl div{padding-top:4px}.more{padding:4px 0}
+}
+/* the smallest phones */
+@media(max-width:350px) and (max-height:620px){
+  .stage{grid-template-rows:56px minmax(84px,1fr) minmax(0,var(--copy,340px)) auto}
+  .top{height:56px;padding-block:4px}.dash{padding:4px 20px 8px}
+  .card{font-size:14px;line-height:1.35;padding-top:8px}.card h1{font-size:25px}.card h2{font-size:22px;margin-bottom:4px}.role{font-size:14.5px;margin-top:4px}
+  .path li{padding:3px 0;line-height:1.25}.path b,.path a{font-size:14.5px}.path span{font-size:13px}
+  .kit dd{font-size:13.5px!important;gap:0 11px;line-height:1.25}.kit span{padding:1px 0}.card .kit div{padding-top:3px}
+  .go{gap:8px}.go .btn{min-height:42px;padding:0 13px;font-size:14px}.big{font-size:19px;margin-top:2px}
 }
 /* phones held sideways */
 @media(max-height:480px) and (min-aspect-ratio:5/4){
@@ -174,13 +194,13 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
   .top{height:54px;padding-block:4px}.top .btn{min-height:38px}
   .card{font-size:14.5px;line-height:1.4;padding-block:6px}.card h1{font-size:27px}.card h2{font-size:24px;margin-bottom:6px}
   .role{font-size:15px;margin-top:6px}.say{margin-top:4px}.go{margin-top:10px;flex-wrap:nowrap}.go .btn{min-height:42px;padding:0 14px;font-size:14px;white-space:nowrap}
-  .card dl{margin-top:2px}.card dl div{padding-top:4px}.card dl:not(.kit) dd{display:none}
+  .card dl{margin-top:2px}.card dl div{padding-top:4px}.card:not([data-for=teaching]) dl:not(.kit) dd{display:none}
   .path li{padding:3px 0;line-height:1.25}.path b,.path a{font-size:14.5px}.path span{font-size:13px;margin:0}.path+.more{display:none}
   .kit dd{font-size:13.5px!important;gap:0 11px;line-height:1.2}.kit span{padding:1px 0}.kit dt{font-size:13px}.card .kit div{padding-top:2px}[data-for=skills] h2{font-size:20px;margin-bottom:0}.org{font-size:15px;margin-bottom:4px}.org span{font-size:14px;margin:0}.big{margin-top:2px;font-size:19px}.card .meta{margin:0}
   .day{display:none}.dash{padding-block:4px 10px}
 }
 @media(max-height:620px){.duo{display:none}.no3d .duo{display:grid}}
-@media(max-width:480px){.me span{display:none}.top{gap:12px}}
+@media(max-width:480px){.me span{display:none}.top{gap:8px}.top .btn{padding:0 14px}.lang button{min-width:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}.card,.card>*{transform:none!important}}
 </style>
 </head>
@@ -189,10 +209,11 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
 
 <header class="top pad">
   <a class="me" href="#studio"><img src="assets/aina-portrait.jpeg" alt="" width="42" height="42"><span>Aina Mardia</span></a>
-  <nav aria-label="Main">
+  <nav aria-label="Main" id="menu">
     <a href="#software" data-ms="Hasil kerja">Work</a>
     <a href="#experience" data-ms="Pengalaman">Experience</a>
     <a href="#recognition" data-ms="Pengiktirafan">Recognition</a>
+    <a href="#skills" data-ms="Kemahiran">Skills</a>
     <a href="#contact" data-ms="Hubungi">Contact</a>
   </nav>
   <div class="lang" role="group" aria-label="Language">
@@ -200,6 +221,7 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
     <button type="button" data-lang="ms" aria-pressed="false">BM</button>
   </div>
   <a class="btn" href="assets/Aina%20Mardia%20Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
 </header>
 
 <main>
@@ -217,7 +239,7 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
     </div>
   </article>
       <article class="card" data-for="software">
-    <h2 data-ms="Saya membina perisian">I build software</h2>
+    <h2 data-ms="Pembangunan perisian">Software development</h2>
     <p data-ms="Setiap laman bermula sebagai lakaran, menjadi kod, kemudian sesuatu yang digunakan orang. Yang ini milik Masjid Al-Hakim: waktu solat, tempahan, acara dan derma.">Every site starts as a sketch, becomes code, then something people use. This one is Masjid Al-Hakim's: prayer times, reservations, events and donations.</p>
     <img class="flat" src="assets/studio/masjid.jpg" alt="Homepage of the Masjid Al-Hakim website" loading="lazy">
     <a class="more" href="https://www.masjidalhakim.my/" target="_blank" rel="noopener" data-ms="Lawati masjidalhakim.my">Visit masjidalhakim.my</a>
@@ -227,38 +249,24 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
     </dl>
   </article>
       <article class="card" data-for="teaching">
-    <h2 data-ms="Saya mengajar">I teach it too</h2>
+    <h2 data-ms="Subjek yang saya ajar">Subjects I teach</h2>
     <p data-ms="Saya mengajar secara sambilan di i-CATS University, tempat saya memperoleh ijazah saya. Saya mereka bahan kursus dan menulis kuiz baharu setiap semester.">I lecture part-time at i-CATS University, where I earned my own degree. I design the course materials and write new quizzes every semester.</p>
     <dl>
       <div><dt data-ms="Pengenalan kepada Sistem Komputer &amp; Aplikasi">Introduction to Computer Systems &amp; Applications</dt><dd data-ms="Asasi">Foundation</dd></div>
-      <div><dt data-ms="Literasi Digital">Digital Literacy</dt><dd data-ms="Program jambatan">Bridging</dd></div>
+      <div><dt data-ms="Literasi Digital">Digital Literacy</dt><dd data-ms="Diploma Bridging">Bridging Diploma</dd></div>
     </dl>
   </article>
       <article class="card" data-for="design">
-    <h2 data-ms="Saya mereka poster">I design posters</h2>
+    <h2 data-ms="Reka bentuk poster">Poster design</h2>
     <p data-ms="Untuk Hari Gawai, Tahun Baharu Cina, acara kampus dan kesedaran keselamatan siber.">For Hari Gawai, Chinese New Year, campus events and cybersecurity awareness.</p>
     <img class="flat" src="assets/studio/poster-gawai.jpg" alt="Hari Gawai greeting poster with Sarawak motifs" loading="lazy">
     <a class="more" href="achievements.html" data-ms="Lihat semua karya">See all design work</a>
   </article>
       <article class="card" data-for="awards">
-    <h2 data-ms="Perak, dua kali">Silver, twice</h2>
+    <h2 data-ms="Anugerah inovasi">Innovation awards</h2>
     <p data-ms="Dua pingat perak dalam Smart Innovation Competition, pada 2023 dan 2024. Kemudian Sarawak Tribune menulis tentang kerja saya, juga dua kali.">Two silver medals at the Smart Innovation Competition, in 2023 and 2024. Then the Sarawak Tribune wrote about my work, also twice.</p>
     <img class="flat" src="assets/studio/sic-2023.jpg" alt="Aina's team at the Smart Innovation Competition 2023" loading="lazy">
     <a class="more" href="https://www.sarawaktribune.com/international-youth-day-2025-sarawaks-youth-tech-visionary/" target="_blank" rel="noopener" data-ms="Baca artikel Hari Belia">Read the Youth Day article</a>
-  </article>
-      <article class="card" data-for="interiors">
-    <h2 data-ms="Rumah panjang, direka semula">The longhouse, reimagined</h2>
-    <p data-ms="Selepas waktu kerja saya mereka ruang dalaman dengan Coohom. Rumah moden ini masih membawa identiti rumah panjang Sarawak.">After hours I design interiors in Coohom. This modern home still carries the identity of Sarawak's rumah panjang.</p>
-    <div class="duo"><img src="assets/studio/int-longhouse.jpg" alt="Render of a modern dining and living area" loading="lazy"><img src="assets/studio/int-library.jpg" alt="Render of a library reading area" loading="lazy"></div>
-    <a class="more" href="hobby.html" data-ms="Lihat semua reka dalaman">See all interiors</a>
-  </article>
-      <article class="card" data-for="night">
-    <h2 data-ms="Itulah hari saya">That's my day</h2>
-    <p class="say" data-ms="Teruskan menyusuri dinding untuk pengalaman kerja dan pengiktirafan saya.">Keep walking along the wall for my work history and recognition.</p>
-    <div class="go">
-      <a class="btn" href="#experience" data-ms="Lihat pengalaman">See my experience</a>
-      <a class="btn line" href="#contact" data-ms="Hubungi saya">Contact me</a>
-    </div>
   </article>
       <article class="card" data-for="experience">
     <h2 data-ms="Pengalaman">Experience</h2>
@@ -285,6 +293,12 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
     <p class="org">i-CATS University<span data-ms="Jan 2026 – kini">Jan 2026 – present</span></p>
     <p data-ms="Saya kembali mengajar di tempat saya belajar: sistem komputer dan literasi digital, dengan bahan kursus dan penilaian yang saya reka sendiri.">I came back to teach where I studied: computer systems and digital literacy, with course materials and assessments I design myself.</p>
   </article>
+      <article class="card" data-for="interiors">
+    <h2 data-ms="Reka bentuk dalaman">Interior design</h2>
+    <p data-ms="Selepas waktu kerja saya mereka ruang dalaman dengan Coohom. Rumah moden ini masih membawa identiti rumah panjang Sarawak.">After hours I design interiors in Coohom. This modern home still carries the identity of Sarawak's rumah panjang.</p>
+    <div class="duo"><img src="assets/studio/int-longhouse.jpg" alt="Render of a modern dining and living area" loading="lazy"><img src="assets/studio/int-library.jpg" alt="Render of a library reading area" loading="lazy"></div>
+    <a class="more" href="hobby.html" data-ms="Lihat semua reka dalaman">See all interiors</a>
+  </article>
       <article class="card" data-for="recognition">
     <h2 data-ms="Pengiktirafan">Recognition</h2>
     <img class="flat" src="assets/studio/service-award.jpg" alt="Aina holding the Outstanding Service Award trophy and certificate" loading="lazy">
@@ -297,7 +311,7 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
     <a class="more" href="achievements.html" data-ms="Semua pencapaian">All achievements</a>
   </article>
       <article class="card" data-for="skills">
-    <h2 data-ms="Rak kemahiran saya">What I work with</h2>
+    <h2 data-ms="Kemahiran">Skills</h2>
     <dl class="kit">
       <div><dt data-ms="Bahasa pengaturcaraan">Languages</dt><dd><span data-item="skill-Java">Java</span> <span data-item="skill-Python">Python</span> <span data-item="skill-PHP">PHP</span> <span data-item="skill-JavaScript">JavaScript</span> <span data-item="skill-TypeScript">TypeScript</span> <span data-item="skill-HTML">HTML</span> <span data-item="skill-CSS">CSS</span></dd></div>
       <div><dt data-ms="Rangka kerja dan alatan">Frameworks and tools</dt><dd><span data-item="skill-Laravel">Laravel</span> <span data-item="skill-Next.js">Next.js</span> <span data-item="skill-Tailwind CSS">Tailwind CSS</span> <span data-item="skill-MySQL">MySQL</span> <span data-item="skill-Git">Git</span> <span data-item="skill-Power BI">Power BI</span></dd></div>
@@ -321,7 +335,7 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
       <button class="dot" type="button" data-go="teaching" aria-label="Teaching"><span data-ms="Pengajaran">Teaching</span></button>
       <button class="dot" type="button" data-go="design" aria-label="Posters"><span data-ms="Poster">Posters</span></button>
       <button class="dot" type="button" data-go="awards" aria-label="Awards"><span data-ms="Anugerah">Awards</span></button>
-      <button class="dot" type="button" data-go="interiors" aria-label="Interiors"><span data-ms="Reka dalaman">Interiors</span></button>
+      <button class="dot" type="button" data-go="interiors" aria-label="Interior design"><span data-ms="Reka bentuk dalaman">Interior design</span></button>
       <button class="dot" type="button" data-go="energy" aria-label="Sarawak Energy"><span>Sarawak Energy</span></button>
       <button class="dot" type="button" data-go="satok" aria-label="Satok Digital Bridge"><span>Satok Digital Bridge</span></button>
       <button class="dot" type="button" data-go="lecturer" aria-label="i-CATS University"><span>i-CATS University</span></button>
@@ -346,12 +360,11 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
   <div class="ch" id="teaching" aria-hidden="true"></div>
   <div class="ch" id="design" aria-hidden="true"></div>
   <div class="ch" id="awards" aria-hidden="true"></div>
-  <div class="ch" id="interiors" aria-hidden="true"></div>
-  <div class="ch open" id="night" aria-hidden="true"></div>
   <div class="ch open" id="experience" aria-hidden="true"></div>
   <div class="ch open" id="energy" aria-hidden="true"></div>
   <div class="ch open" id="satok" aria-hidden="true"></div>
   <div class="ch open" id="lecturer" aria-hidden="true"></div>
+  <div class="ch open" id="interiors" aria-hidden="true"></div>
   <div class="ch open" id="recognition" aria-hidden="true"></div>
   <div class="ch open" id="skills" aria-hidden="true"></div>
   <div class="ch open" id="contact" aria-hidden="true"></div>
@@ -409,6 +422,13 @@ h1,h2,h3{line-height:1.06;font-weight:800;letter-spacing:-.022em;text-wrap:balan
   function ask(){ if(!queued){ queued = true; requestAnimationFrame(move); } }
   addEventListener('scroll', ask, { passive:true }); addEventListener('resize', function(){ fit(); ask(); }); fit(); move();
   if(document.fonts) document.fonts.ready.then(fit);
+
+  /* the menu button on smaller windows */
+  var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  function toggle(on){ menu.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); }
+  burger.addEventListener('click', function(){ toggle(!menu.classList.contains('open')); });
+  document.addEventListener('click', function(e){ if(!burger.contains(e.target)) toggle(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('open')){ toggle(false); burger.focus(); } });
 
   /* tabbing with the keyboard walks through the story too */
   cards.forEach(function(c, i){ c.addEventListener('focusin', function(){

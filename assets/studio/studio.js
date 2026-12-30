@@ -35,14 +35,13 @@ const VIEWS = [
   { t: [-3.9, 2.75, 1.25],  az: 72, pol: 85, r: 6.2, f: 38 },
   { t: [-2.45, 2.85, -3.8], az: 12, pol: 86, r: 5.6, f: 38 },
   { t: [1.3, 3.2, -3.9],    az: -6, pol: 86, r: 6.6, f: 40 },
-  { t: [2.95, 1.8, .6],     az: 34, pol: 68, r: 5.0, f: 38 },
-  { t: [-.15, 2.0, -1.3],   az: 33, pol: 81, r: 10.2, f: 42 },
   { t: [7.75, 2.6, -3.9],   az: 7, pol: 86, r: 8.0, f: 40 },      // the career wall, then each job
   { t: [7.0, 2.75, -3.9],   az: -12, pol: 86, r: 3.9, f: 38 },
   { t: [8.5, 2.75, -3.9],   az: 0, pol: 86, r: 3.9, f: 38 },
   { t: [10.0, 2.75, -3.9],  az: 12, pol: 86, r: 3.9, f: 38 },
-  { t: [13.4, 2.75, -3.7],  az: -8, pol: 85, r: 6.4, f: 38 },     // recognition
-  { t: [17.6, 2.1, -3.6],   az: 8, pol: 85, r: 6.8, f: 38 },      // skills
+  { t: [13.2, 2.15, -2.3],  az: 10, pol: 77, r: 6.4, f: 40 },     // interior design: the longhouse table stands here
+  { t: [17.6, 2.75, -3.7],  az: -8, pol: 85, r: 6.4, f: 38 },     // recognition
+  { t: [21.8, 2.1, -3.6],   az: 8, pol: 85, r: 6.8, f: 38 },      // skills
   { t: [-.15, 2.0, -1.3],   az: 38, pol: 80, r: 11.2, f: 42 }     // lights out
 ];
 /* sunlight through the window as the day goes by */
@@ -52,12 +51,10 @@ const MOODS = [
   { sun: [-7, 8, -2.4],    c: '#fff6ea', i: 6.5, k: 1.1, kc: '#ffffff', lamp: 0,  time: 690 },
   { sun: [-8, 7, -.4],     c: '#fff0d8', i: 6.5, k: 1.05, kc: '#fff8ee', lamp: 0, time: 870 },
   { sun: [-9, 3.0, 2.0],   c: '#ffb066', i: 9,   k: .7,  kc: '#ffe0bd', lamp: .3, time: 1050 },
-  { sun: [-9, 3.4, -3.6],  c: '#ff8f55', i: 6,   k: .4,  kc: '#e8b8b0', lamp: .85, time: 1125 },
-  { sun: [-7, 8, -2],      c: '#8fa3e8', i: 1.2, k: .05, kc: '#8fa0d8', lamp: 1,  time: 1260 },
-  ...[1275, 1290, 1305, 1320, 1335, 1350].map(time => ({ sun: [-7, 8, -2], c: '#8fa3e8', i: 1.2, k: .05, kc: '#8fa0d8', lamp: 1, time })),
+  ...[1140, 1155, 1170, 1185, 1215, 1260, 1305].map(time => ({ sun: [-7, 8, -2], c: '#8fa3e8', i: 1.2, k: .05, kc: '#8fa0d8', lamp: 1, time })),
   { sun: [-7, 8, -2],      c: '#9fb2f2', i: 3.4, k: .04, kc: '#8fa0d8', lamp: 1,  time: 1410 }
 ];
-const STOP = { software: 1, teaching: 2, design: 3, awards: 4, interiors: 5, energy: 8, satok: 9, lecturer: 10 };
+const STOP = { software: 1, teaching: 2, design: 3, awards: 4, energy: 6, satok: 7, lecturer: 8, interiors: 9 };
 const LINKS = { 'tribune-science': 'https://www.sarawaktribune.com/international-day-of-women-and-girls-in-science-pioneering-the-future-of-tech/', 'tribune-youth': 'https://www.sarawaktribune.com/international-youth-day-2025-sarawaks-youth-tech-visionary/' };
 const ANCHORS = { software: [1.2, 2.5, -3.4], teaching: [-3.9, 2.85, 1.35], design: [-2.5, 3.5, -3.9], awards: [1.45, 3.9, -3.9], interiors: [2.95, 1.95, .6], energy: [7.0, 3.05, -3.85], satok: [8.5, 3.05, -3.85], lecturer: [10.0, 3.05, -3.85] };
 
@@ -188,19 +185,19 @@ function scan(name, parent, { x = 0, y = 0, z = 0, turn = 0, s = 2.05 } = {}) {
 /* ---------- the room ---------- */
 const plasterNor = surfaceMap('painted_plaster_wall_nor_gl', false, 4, 2), plasterArm = surfaceMap('painted_plaster_wall_arm', false, 4, 2);
 const wallMat = new THREE.MeshStandardMaterial({ color: '#e9dfd0', roughness: 1, normalMap: plasterNor, roughnessMap: plasterArm, normalScale: new THREE.Vector2(.45, .45) });
-const floorMat = new THREE.MeshStandardMaterial({ map: surfaceMap('herringbone_parquet_Diffuse', true, 10, 6), normalMap: surfaceMap('herringbone_parquet_nor_gl', false, 10, 6), roughnessMap: surfaceMap('herringbone_parquet_arm', false, 10, 6), roughness: .8 });
-const floor = mesh(new THREE.PlaneGeometry(30, 18), floorMat, 11, 0, 5); floor.rotation.x = -Math.PI / 2; floor.castShadow = false;
-const ceiling = mesh(new THREE.PlaneGeometry(30, 18), mat('#f1ece4', .95), 11, 5.4, 5); ceiling.rotation.x = Math.PI / 2; ceiling.castShadow = false;
+const floorMat = new THREE.MeshStandardMaterial({ map: surfaceMap('herringbone_parquet_Diffuse', true, 12, 6), normalMap: surfaceMap('herringbone_parquet_nor_gl', false, 12, 6), roughnessMap: surfaceMap('herringbone_parquet_arm', false, 12, 6), roughness: .8 });
+const floor = mesh(new THREE.PlaneGeometry(36, 18), floorMat, 14, 0, 5); floor.rotation.x = -Math.PI / 2; floor.castShadow = false;
+const ceiling = mesh(new THREE.PlaneGeometry(36, 18), mat('#f1ece4', .95), 14, 5.4, 5); ceiling.rotation.x = Math.PI / 2; ceiling.castShadow = false;
 const wall = (w, h, x, y, z, side) => {
   const g = new THREE.BoxGeometry(side ? .24 : w, h, side ? w : .24), uv = g.attributes.uv, p = g.attributes.position, n = g.attributes.normal;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, ((Math.abs(n.getX(i)) > .5 ? p.getZ(i) + z : p.getX(i) + x) + 4) / 18, (p.getY(i) + y) / 9);
   return mesh(g, wallMat, x, y, z);
 };
-wall(30.4, 5.6, 11, 2.7, -4.12);
+wall(36.4, 5.6, 14, 2.7, -4.12);
 /* window opening: z -3.5 to -.9, y 1.5 to 4.4 */
 wall(.8, 5.6, -4.12, 2.7, -3.9, true); wall(15, 5.6, -4.12, 2.7, 6.6, true);
 wall(2.6, 1.5, -4.12, .75, -2.2, true); wall(2.6, 1.2, -4.12, 5, -2.2, true);
-box(30, .22, .05, M.white, 11, .11, -3.98); box(.05, .22, 18, M.white, -3.98, .11, 5);
+box(36, .22, .05, M.white, 14, .11, -3.98); box(.05, .22, 18, M.white, -3.98, .11, 5);
 
 /* outside, out of focus as a camera would see it */
 const outside = drawn(512, 512, (g, w, h) => {
@@ -406,7 +403,8 @@ document.fonts?.load('800 40px "Schibsted Grotesk"').then(() => { boardK = -1; }
 
 
 /* ---------- table with the longhouse model ---------- */
-scan('round_wooden_table_01', prop(2.95, 0, .6), { s: [1.75, 1.245, 1.75] });
+const table = prop(2.95, 0, .6);                  // stands by the desk, and by the interior design pictures during that part of the walk
+scan('round_wooden_table_01', table, { s: [1.75, 1.245, 1.75] });
 const model = prop(2.95, 1.25, .6, 'interiors');
 const turn = new THREE.Group(); model.add(turn);
 turn.rotation.y = .35;
@@ -494,8 +492,18 @@ scan('modern_wooden_cabinet', prop(7.75, 0, -3.42), { s: [1.5, 1.6, 1.55] });
 scan('ceramic_vase_01', prop(6.5, 1.09, -3.4), { s: 1.5 });
 scan('potted_plant_02', prop(9.0, 1.09, -3.42), { s: 1.0, turn: 2 });
 
+/* interior design: two of the renders, behind the longhouse table */
+const IX = 13.2;
+[['longhouse', -1.32], ['library', 1.32]].forEach(([n, x]) => {
+  const g = prop(IX + x, 3.35, -3.95), f = new THREE.Group(); g.add(f);
+  box(2.2, 1.32, .07, M.woodDark, 0, 0, 0, f); box(2.1, 1.22, .02, M.white, 0, 0, .035, f);
+  mesh(new THREE.PlaneGeometry(1.92, 1.08), flat(photo('int-' + n)), 0, 0, .05, f).castShadow = false;
+  mesh(new THREE.PlaneGeometry(2.1, 1.22), glass, 0, 0, .06, f).castShadow = false;
+  poppable('int-' + n, f, .22); pictureLight(1, .8, g);
+});
+
 /* recognition: two shelves with the medals, the trophy and the newspaper features */
-const RX = 13.4;
+const RX = 17.6;
 for (const y of [1.75, 3.15]) { soft(3.9, .09, .62, .02, M.wood, RX, y, -3.7); for (const s of [-1, 1]) box(.05, .2, .42, brass, RX + s * 1.6, y - .13, -3.79); }
 [['tribune-science', -.92, 1.42, .78], ['tribune-youth', .92, 1.42, .763]].forEach(([n, x, w, h]) => {
   const g = prop(RX + x, 3.2, -3.66), f = new THREE.Group(); g.add(f);
@@ -531,7 +539,7 @@ const coin = cyl(.15, .15, .05, gold, -.05, .7, .03, cup, 48); coin.rotation.x =
 poppable('trophy', cup, .3);
 
 /* skills: every book on the shelf is one of them */
-const SX = 17.6, SW = 3.7, books = [];
+const SX = 21.8, SW = 3.7, books = [];
 for (const x of [-SW / 2, SW / 2]) box(.09, 4.1, .72, M.wood, SX + x, 2.05, -3.62);
 box(SW, 4.0, .04, M.woodDark, SX, 2.05, -3.94);
 for (const y of [.12, 1.42, 2.72, 4.06]) box(SW + .09, .09, .74, M.wood, SX, y, -3.62);
@@ -604,7 +612,20 @@ if (quality > 1) {
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, k) => a + (b - a) * k;
 const smooth = k => { k = clamp(k); return k * k * (3 - 2 * k); };
-const near = (u, i, w = .55) => smooth(1 - Math.abs(u - i) / w);
+const close = (v, i, w) => smooth(1 - Math.abs(v - i) / w);
+/* a flight: after a click, or a big jump, the camera goes straight from where it is to the new stop.
+   `from` is the picture we left, `fly` runs from 0 to 1, `fk` is the eased version */
+let fly = 1, fk = 1, flyTime = 1.5, jumping = false;
+const pose = () => ({ u: 0, t: new THREE.Vector3(), az: 0, pol: 0, r: 0, f: 40, sun: new THREE.Vector3(), c: new THREE.Color(), i: 0, k: 0, kc: new THREE.Color(), lamp: 0, time: 0, night: 0 });
+const from = pose(), shot = pose();
+const copyPose = (a, b) => { for (const n in b) typeof b[n] === 'number' ? a[n] = b[n] : a[n].copy(b[n]); };
+const near = (v, i, w = .55) => fk < 1 ? mix(close(from.u + v - u, i, w), close(v, i, w), fk) : close(v, i, w);
+function takeOff(to) {
+  if (reduced || !started) return;
+  const was = fk < .5 ? from.u : u;
+  copyPose(from, shot); from.u = was; fly = fk = 0; flyTime = clamp(1.2 + Math.abs(to - was) * .07, 1.2, 2);
+  u = to; held = null; drag.az = drag.pol = 0;
+}
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let awake = 0;                          // keep drawing until this time
 let W = 1, H = 1, look = 'warm', paint = 'sunset', lampSwitch = null, visible = true, started = 0;
@@ -636,9 +657,22 @@ function readScroll() {
     else { at = Math.min(chapters.length - 1, i + clamp((y - top - stay) / vh)); h = 1; }
   });
   goal = reduced ? Math.round(at) : at; holdGoal = h;
+  if (jumping || Math.abs(goal - u) > 1.3) takeOff(goal);
+  jumping = false;
 }
 addEventListener('scroll', readScroll, { passive: true });
-function goTo(i) { const c = chapters[i]; scrollTo({ top: scrollY + story.getBoundingClientRect().top + c.offsetTop + (c.offsetHeight - stage.clientHeight) * .35, behavior: reduced ? 'instant' : 'smooth' }); }
+function goTo(i) {
+  const c = chapters[i], top = scrollY + story.getBoundingClientRect().top + c.offsetTop + (c.offsetHeight - stage.clientHeight) * .35;
+  if (Math.abs(goal - i) < .3) return scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+  story.classList.add('jump'); setTimeout(() => story.classList.remove('jump'), 900);
+  scrollTo({ top, behavior: 'instant' }); jumping = true; readScroll(); wake();
+}
+/* the menu and every button that points at a stop */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), i = a ? chapters.findIndex(c => c.id && '#' + c.id === a.getAttribute('href')) : -1;
+  if (i < 0 || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || !root.classList.contains('has3d')) return;
+  e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); goTo(i);
+});
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => goTo(STOP[b.dataset.go])));
 
 /* looks and wall colours */
@@ -667,7 +701,7 @@ rows.forEach(e => { e._names = [e.dataset.item, ...e.dataset.item.split(' ')]; }
 rows.forEach(e => { e.addEventListener('pointerenter', () => { point(e.dataset.item); wake(); }); e.addEventListener('pointerleave', () => point(null)); });
 canvas.addEventListener('pointerdown', e => Object.assign(drag, { on: true, x: e.clientX, y: e.clientY, moved: 0 }));
 addEventListener('pointermove', e => {
-  if (!drag.on) { place(e); if (e.target === canvas && e.timeStamp - picked > 90) { picked = e.timeStamp; const hit = pick(e); canvas.style.cursor = hit ? 'pointer' : 'grab'; point(pops[hit] ? hit : null); } return; }
+  if (!drag.on) { place(e); if (e.target !== canvas && !e.target.closest?.('[data-item]')) point(null); if (e.target === canvas && e.timeStamp - picked > 90) { picked = e.timeStamp; const hit = pick(e); canvas.style.cursor = hit ? 'pointer' : 'grab'; point(pops[hit] ? hit : null); } return; }
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY;
   drag.az = clamp(drag.az - dx * .12, -16, 16);
@@ -704,7 +738,7 @@ function tellTime(min) {
 }
 
 /* ---------- loop ---------- */
-const c1 = new THREE.Color(), p1 = new THREE.Vector3(), aimAt = new THREE.Vector3();
+const c1 = new THREE.Color(), p1 = new THREE.Vector3(), aimAt = new THREE.Vector3(), p2 = { t: new THREE.Vector3(), sun: new THREE.Vector3(), c: new THREE.Color(), kc: new THREE.Color() };
 for (const l of [sun, key, hang]) { l.shadow.autoUpdate = false; l.shadow.needsUpdate = true; }
 let tick = 0;
 const wake = () => { awake = performance.now() + 2500; };
@@ -722,10 +756,13 @@ function frame(now) {
     if (++counted === 90) { if (slow > 50) { quality--; resolution(); } slow = counted = 0; }
   }
 
-  const before = u;
+  const before = u, flying = fly < 1;
+  if (flying) { fly = Math.min(1, fly + dt / flyTime); fk = smooth(fly); }
   u += (goal - u) * soft(4.2); if (Math.abs(goal - u) < .0004) u = goal;
   hold += (holdGoal - hold) * soft(4);
   speed = (u - before) / Math.max(dt, .001);
+  if (held && Math.abs(goal - u) > .2) held = null;
+  const seen = fk < .5 ? from.u : u;                       // the stop we count as being at
   const i = Math.min(chapters.length - 2, Math.floor(u)), k = smooth(u - i), A = VIEWS[i], B = VIEWS[i + 1], travel = Math.sin(clamp(u - i) * Math.PI);
 
   /* camera: a slow dolly at eye level, a little pull-back between stops */
@@ -733,38 +770,46 @@ function frame(now) {
   if (!drag.on && Math.abs(speed) > .05) { drag.az *= 1 - soft(3) * life; drag.pol *= 1 - soft(3) * life; }
   drag.saz += (drag.az - drag.saz) * soft(6); drag.spol += (drag.pol - drag.spol) * soft(6);
   gaze.lerp(pointer, soft(2));
-  aimAt.set(...A.t).lerp(p1.set(...B.t), k);
-  const az = mix(A.az, B.az, k) + (hold - .5) * 7 * life * (1 - travel) + drag.saz + gaze.x * 1.6 * life;
-  const pol = clamp(mix(A.pol, B.pol, k) + drag.spol - gaze.y * .9 * life, 55, 90);
-  const r = mix(A.r, B.r, k) * clamp(1.12 / camera.aspect, 1, 1.35) + travel * .5 + (1 - intro) * 1.4;
+  const M0 = MOODS[i], M1 = MOODS[i + 1];
+  shot.t.set(...A.t).lerp(p1.set(...B.t), k); shot.az = mix(A.az, B.az, k) + (hold - .5) * 7 * life * (1 - travel); shot.pol = mix(A.pol, B.pol, k); shot.r = mix(A.r, B.r, k) + travel * .5; shot.f = mix(A.f, B.f, k);
+  shot.sun.set(...M0.sun).lerp(p1.set(...M1.sun), k); shot.c.set(M0.c).lerp(c1.set(M1.c), k); shot.i = mix(M0.i, M1.i, k); shot.k = mix(M0.k, M1.k, k);
+  shot.kc.set(M0.kc).lerp(c1.set(M1.kc), k); shot.lamp = mix(M0.lamp, M1.lamp, k); shot.time = mix(M0.time, M1.time, u - i); shot.night = smooth((u - 4.3) / .6);
+  if (fk < 1) for (const n in shot) if (n !== 'u') typeof shot[n] === 'number' ? shot[n] = mix(from[n], shot[n], fk) : shot[n].copy(p2[n].copy(from[n]).lerp(shot[n], fk));
+  aimAt.copy(shot.t);
+  const az = shot.az + drag.saz + gaze.x * 1.6 * life;
+  const pol = clamp(shot.pol + drag.spol - gaze.y * .9 * life, 55, 90);
+  const r = shot.r * clamp(1.12 / camera.aspect, 1, 1.35) + Math.sin(fk * Math.PI) * .9 + (1 - intro) * 1.4;
   const a = THREE.MathUtils.degToRad(az), p = THREE.MathUtils.degToRad(pol);
   camera.position.set(aimAt.x + r * Math.sin(p) * Math.sin(a), Math.min(5.1, aimAt.y + r * Math.cos(p)), aimAt.z + r * Math.sin(p) * Math.cos(a));
   camera.lookAt(aimAt);
-  camera.fov = mix(A.f, B.f, k) * (camera.aspect > 1.5 ? clamp(1.5 / camera.aspect, .72, 1) : 1); camera.updateProjectionMatrix();
+  camera.fov = shot.f * (camera.aspect > 1.5 ? clamp(1.5 / camera.aspect, .72, 1) : 1); camera.updateProjectionMatrix();
 
   /* light */
   const T = LOOKS[look]; for (const n in L) L[n] += (T[n] - L[n]) * soft(4);
-  const M0 = MOODS[i], M1 = MOODS[i + 1], nightK = smooth((u - 5.2) / .7), day = 1 - nightK;
-  sun.position.set(...M0.sun).lerp(p1.set(...M1.sun), k).multiplyScalar(2.5);
-  sun.color.set(M0.c).lerp(c1.set(M1.c), k); sun.intensity = mix(M0.i, M1.i, k) * L.sun;
-  const soft0 = mix(M0.k, M1.k, k);
-  key.intensity = soft0 * L.key; key.color.set(M0.kc).lerp(c1.set(M1.kc), k);
+  const nightK = shot.night, day = 1 - nightK;
+  sun.position.copy(shot.sun).multiplyScalar(2.5);
+  sun.color.copy(shot.c); sun.intensity = shot.i * L.sun;
+  const soft0 = shot.k;
+  key.intensity = soft0 * L.key; key.color.copy(shot.kc);
   scene.environmentIntensity = L.env * mix(.12, 1, soft0); fill.intensity = L.env * mix(.12, 1, soft0) * 1.1;
   /* along the long wall the ceiling spot and the warm fill walk with the visitor */
-  const along = u > 6.5 && u < 12.5, dip = 1 - Math.max(near(u, 6.5, .4), near(u, 12.5, .4)), lx = along ? aimAt.x : 2.95;
-  if (along) sun.intensity = 0;
+  const onWall = v => v > 4.5 && v < 11.5, along = onWall(seen), crossing = fk < 1 && onWall(from.u) !== onWall(u);
+  const dip = crossing ? smooth(Math.abs(fk * 2 - 1)) : 1 - Math.max(close(u, 4.5, .4), close(u, 11.5, .4)), lx = along ? aimAt.x : 2.95;
+  const away = seen > 4.05 && seen < 11.1;                 // moved only while neither place is on screen
+  if (table.position.x !== (away ? IX : 2.95)) for (const o of [table, model]) { o.position.x = away ? IX : 2.95; o.position.z = away ? -1.95 : .6; }
+  sun.intensity *= crossing ? (onWall(u) ? 1 - fk : fk) : along ? 0 : 1;
   hang.shadow.radius = along ? 2 : 5; hang.angle = along ? .72 : .95;
   hang.position.set(lx, along ? 5.2 : 3.5, along ? .2 : .6); hang.target.position.set(lx, along ? 2.2 : 0, along ? -4 : .6);
   corner.position.set(along ? lx - 1.5 : -3, 2.6, along ? .5 : 2.4);
   bounce.intensity = sun.intensity * .5 * day;
   renderer.toneMappingExposure = L.exp * 1.25;
-  if (u > 12.4 && before <= 12.4) lampSwitch = null;
-  const lights = u > 12.94 ? 0 : Math.max(T.lamp, mix(M0.lamp, M1.lamp, k));      // the last stop turns the lamps off
+  if (u > 11.4 && before <= 11.4) lampSwitch = null;
+  const lights = seen > 11.94 ? 0 : Math.max(T.lamp, shot.lamp);      // the last stop turns the lamps off
   lampK += ((lampSwitch === null ? lights : lampSwitch) - lampK) * soft(5);
   glow.intensity = lampK * 13; hang.intensity = (along ? 36 : lampK * 42) * dip; corner.intensity = along ? 3.5 * dip : lampK * 5 * dip;
-  shade.emissiveIntensity = u > 5.5 ? 1.6 : .1;
-  inside.intensity = near(u, 5, .7) * 1.6 + lampK * .8;
-  screenMat.emissiveIntensity = mix(.6, .4, soft0) + (u > 12.5 ? (1 - lampK) * .5 : 0);
+  shade.emissiveIntensity = seen > 4.5 ? 1.6 : .1;
+  inside.intensity = near(u, 9, .7) * 1.6 + lampK * .8;
+  screenMat.emissiveIntensity = mix(.6, .4, soft0) + (seen > 11.5 ? (1 - lampK) * .5 : 0);
   view.material.color.set('#ffffff').lerp(c1.set('#ff9d62'), near(u, 4.6, 1.1) * .8).lerp(c1.set('#141c3a'), nightK).multiplyScalar(mix(1.5, .5, nightK) * mix(.6, 1, L.sun));
   moteMat.opacity = .45 * day; dust.rotation.y = Math.sin(time * .05) * .04; dust.position.y = Math.sin(time * .1) * .12;
   wallMat.color.lerp(c1.set(T.wall || PAINTS[paint]), soft(4));
@@ -773,7 +818,7 @@ function frame(now) {
   const s1 = near(u, 1, .62);
   layers.forEach((l, n) => { l.position.set((n * .85 - .95) * s1, .98 + (.72 - n * .4) * s1, -.145 + n * .004 + (.3 + n * .26) * s1); l.visible = s1 > .004; l.castShadow = s1 > .1; });
   /* 2 teaching: the lesson draws itself */
-  const want = u < 1 || reduced ? 60 : Math.round(clamp((u - 1.35) / .62) * 60);
+  const want = u < 1 || reduced ? 60 : Math.round(clamp((fk < 1 && Math.abs(u - 2) < .4 ? fk * 1.15 : (u - 1.35) / .62)) * 60);
   if (want !== boardK) { boardK = want; drawBoard(boardK / 60); }
   /* 3 posters lift off the wall */
   const s3 = near(u, 3, .6);
@@ -783,27 +828,27 @@ function frame(now) {
   frames.forEach((f, n) => { f.position.z = near(u + (n - 1) * .05, 4, .55) * (n === 1 ? .4 : .22); f.rotation.y = s4 * (n - 1) * -.1; });
   swing += (clamp(speed * .9, -.7, .7) - swing) * soft(3);
   medals.forEach((m, n) => { m.position.z = .04 + s4 * .16; m.rotation.z = swing + Math.sin(time * 1.4 + n * 2) * (.02 + s4 * .04) * life; });
-  /* 5 interiors: the roof lifts and the house turns */
-  const s5 = near(u, 5, .62);
-  roof.position.y = .82 + s5 * .8; roof.rotation.z = s5 * .08;
-  turn.rotation.y = .35 + (u - 5) * 2.2 * s5 + (hold - .5) * 1.0 * s5;
+  /* 9 interiors: the roof lifts and the house turns */
+  const s5 = near(u, 9, .62);
+  roof.position.y = .82 + s5 * .52; roof.rotation.z = s5 * .08;
+  turn.rotation.y = .35 + clamp(u - 9, -.62, .62) * 2.2 * s5 + (hold - .5) * 1.0 * s5;
 
-  /* 7 to 12: frames, awards and books step forward */
-  const s11 = near(u, 11, .7), s12 = near(u, 12, .9);
+  /* 5 to 11: frames, awards and books step forward */
+  const s11 = near(u, 10, .7), s12 = near(u, 11, .9);
   let popping = false;
-  for (const n in pops) { const p = pops[n], to = over === n || held === n || over && over.startsWith('medal-2023 ') && n.startsWith('medal') || STOP[n] > 7 && Math.abs(u - STOP[n]) < .4 ? 1 : 0; if (Math.abs(to - p.k) > .003) popping = true; p.k += (to - p.k) * soft(6); p.g.position.z = p.z + p.by * p.k; }
+  for (const n in pops) { const p = pops[n], to = over === n || held === n || over && over.startsWith('medal-2023 ') && n.startsWith('medal') || STOP[n] > 5 && Math.abs(u - STOP[n]) < .4 ? 1 : 0; if (Math.abs(to - p.k) > .003) popping = true; p.k += (to - p.k) * soft(6); p.g.position.z = p.z + p.by * p.k; }
   cup.rotation.y = ((hold - .5) * 1.3 * s11 + pops.trophy.k * Math.sin(time * 1.2) * .5) * life;
   stands.forEach((m, n) => { m.rotation.z = swing * .8 + Math.sin(time * 1.4 + n * 2) * .03 * s11 * life; });
-  if (u > 11.05 && u < 12.9) books.forEach((b, n) => { b.position.z += (1 - smooth((s12 - n * .035) / .4)) * .55 * life; });
+  if (u > 10.05 && u < 11.9) books.forEach((b, n) => { b.position.z += (1 - smooth((s12 - n * .035) / .4)) * .55 * life; });
 
-  tellTime(mix(M0.time, M1.time, u - i));
-  if (isNight !== u > 4.55) { isNight = u > 4.55; root.dataset.theme = isNight ? 'night' : 'day'; }
-  const wide = u < .2 || Math.abs(u - 6) < .15 || Math.abs(u - 7) < .15 || u > 12.85;
+  tellTime(shot.time);
+  if (isNight !== seen > 4.55) { isNight = seen > 4.55; root.dataset.theme = isNight ? 'night' : 'day'; }
+  const wide = fk < 1 ? false : u < .2 || Math.abs(u - 5) < .15 || u > 11.85;
   if (isWide !== wide) { isWide = wide; story.classList.toggle('wide', wide); }
   /* draw only when something moved, so an idle page costs nothing */
-  const moved = Math.abs(u - before) > 1e-5 || Math.abs(holdGoal - hold) > .0005, busy = moved || t0 < 4 || drag.on || now < awake || popping || Math.abs(lights - lampK) > .01 && lampSwitch === null || (s3 > .2 || s4 > .2 || s11 > .5) && !reduced;
+  const moved = Math.abs(u - before) > 1e-5 || Math.abs(holdGoal - hold) > .0005, busy = moved || flying || t0 < 4 || drag.on || now < awake || popping || Math.abs(lights - lampK) > .01 && lampSwitch === null || (s3 > .2 || s4 > .2 || s11 > .5) && !reduced;
   if (!busy) return;
-  if ((moved || popping || t0 < 4 || s4 > .2 || s3 > .2 || s11 > .5) && ++tick % 2) for (const l of along ? [hang] : [sun, key, hang]) l.shadow.needsUpdate = true;
+  if ((moved || flying || popping || t0 < 4 || s4 > .2 || s3 > .2 || s11 > .5) && ++tick % 2) for (const l of along ? [hang] : [sun, key, hang]) l.shadow.needsUpdate = true;
   if (composer && quality > 2) composer.render(dt); else renderer.render(scene, camera);
   if (isWide) placeDots();
   if (!root.classList.contains('has3d')) root.classList.add('has3d');
